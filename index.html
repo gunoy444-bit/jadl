@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>온라인 접수 양식</title>
+    <!-- Tailwind CSS를 사용하기 위한 CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter 폰트를 사용하기 위한 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-xl">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">고객 접수 양식</h1>
+        <p class="text-sm text-center text-gray-500 mb-8">
+            고객님의 안전한 정보 보호를 위해 전용 접수 양식을 이용해 주세요.
+        </p>
+        <form id="contactForm" class="space-y-6">
+            <!-- 성함 -->
+            <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">성함</label>
+                <input type="text" id="name" name="name" placeholder="이름을 입력해 주세요"
+                       class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+            </div>
+
+            <!-- 주민등록번호 -->
+            <div>
+                <label for="ssn" class="block text-sm font-medium text-gray-700">주민등록번호</label>
+                <input type="password" id="ssn" name="ssn" placeholder="xxxxxx-xxxxxxx"
+                       class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+            </div>
+
+            <!-- 휴대폰 통신사/번호 -->
+            <div class="grid grid-cols-3 gap-4">
+                <div class="col-span-1">
+                    <label for="mobile_carrier" class="block text-sm font-medium text-gray-700">통신사</label>
+                    <select id="mobile_carrier" name="mobile_carrier"
+                            class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+                        <option value="" disabled selected>선택</option>
+                        <option value="SKT">SKT</option>
+                        <option value="KT">KT</option>
+                        <option value="LGU+">LGU+</option>
+                        <option value="알뜰폰">알뜰폰</option>
+                    </select>
+                </div>
+                <div class="col-span-2">
+                    <label for="phone" class="block text-sm font-medium text-gray-700">휴대폰 번호</label>
+                    <input type="tel" id="phone" name="phone" placeholder="010-1234-5678"
+                           class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+                </div>
+            </div>
+
+            <!-- 이메일 -->
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">이메일</label>
+                <input type="email" id="email" name="email" placeholder="email@example.com"
+                       class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm" required>
+            </div>
+
+            <!-- 사은품 입금 계좌 -->
+            <div class="space-y-4">
+                <p class="text-sm font-medium text-gray-700">사은품 입금 계좌</p>
+                <div>
+                    <label for="bank_name" class="block text-sm font-medium text-gray-500">은행명</label>
+                    <input type="text" id="bank_name" name="bank_name" placeholder="예: 국민은행"
+                           class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="account_number" class="block text-sm font-medium text-gray-500">계좌번호</label>
+                    <input type="text" id="account_number" name="account_number" placeholder="계좌번호를 입력해 주세요"
+                           class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="account_holder" class="block text-sm font-medium text-gray-500">예금주</label>
+                    <input type="text" id="account_holder" name="account_holder" placeholder="예금주 성함을 입력해 주세요"
+                           class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+            </div>
+
+            <!-- 영업점명 및 연락처 -->
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label for="branch_name" class="block text-sm font-medium text-gray-700">영업점명</label>
+                    <input type="text" id="branch_name" name="branch_name" placeholder="예: 강남지점"
+                           class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+                <div>
+                    <label for="branch_phone" class="block text-sm font-medium text-gray-700">영업점 연락처</label>
+                    <input type="tel" id="branch_phone" name="branch_phone" placeholder="02-123-4567"
+                           class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </div>
+            </div>
+            
+            <!-- 설치 주소 -->
+            <div>
+                <label for="address" class="block text-sm font-medium text-gray-700">설치 주소</label>
+                <textarea id="address" name="address" rows="3" placeholder="상세 주소를 입력해 주세요"
+                          class="mt-1 block w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
+            </div>
+
+            <!-- 사본 첨부 파일 -->
+            <div class="space-y-4">
+                <label class="block text-sm font-medium text-gray-700">사본 첨부</label>
+                <div>
+                    <label for="id_card" class="block text-sm font-medium text-gray-500">신분증 사본</label>
+                    <input type="file" id="id_card" name="id_card"
+                           class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
+                </div>
+                <div>
+                    <label for="biz_reg" class="block text-sm font-medium text-gray-500">사업자등록증 사본</label>
+                    <input type="file" id="biz_reg" name="biz_reg"
+                           class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
+                </div>
+                <div>
+                    <label for="bank_book" class="block text-sm font-medium text-gray-500">통장 사본</label>
+                    <input type="file" id="bank_book" name="bank_book"
+                           class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"/>
+                </div>
+            </div>
+
+            <!-- 개인정보 수집 동의 체크박스 -->
+            <div class="flex items-start">
+                <div class="flex items-center h-5">
+                    <input id="privacyConsent" name="privacyConsent" type="checkbox"
+                           class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300 rounded" required>
+                </div>
+                <div class="ml-3 text-sm">
+                    <label for="privacyConsent" class="font-medium text-gray-700">개인정보 수집 및 이용 동의 (필수)</label>
+                    <p class="text-gray-500">본인의 개인정보를 수집 및 이용하는 것에 동의합니다. <a href="#" class="text-blue-600 hover:text-blue-500">자세히 보기</a></p>
+                </div>
+            </div>
+
+            <!-- 제출 버튼 -->
+            <div>
+                <button type="submit"
+                        class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                    접수하기
+                </button>
+            </div>
+        </form>
+
+        <!-- 메시지 박스 (alert 대신 사용) -->
+        <div id="messageBox" class="hidden mt-4 p-4 rounded-md text-sm text-center" role="alert"></div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // 페이지 새로고침 방지
+
+            // 모든 폼 필드 값을 가져옵니다.
+            const name = document.getElementById('name').value;
+            const ssn = document.getElementById('ssn').value;
+            const mobileCarrier = document.getElementById('mobile_carrier').value;
+            const phone = document.getElementById('phone').value;
+            const email = document.getElementById('email').value;
+            const bankName = document.getElementById('bank_name').value;
+            const accountNumber = document.getElementById('account_number').value;
+            const accountHolder = document.getElementById('account_holder').value;
+            const branchName = document.getElementById('branch_name').value;
+            const branchPhone = document.getElementById('branch_phone').value;
+            const address = document.getElementById('address').value;
+            const idCard = document.getElementById('id_card').files[0];
+            const bizReg = document.getElementById('biz_reg').files[0];
+            const bankBook = document.getElementById('bank_book').files[0];
+            const privacyConsent = document.getElementById('privacyConsent').checked;
+            const messageBox = document.getElementById('messageBox');
+
+            // 개인정보 동의 여부 확인
+            if (!privacyConsent) {
+                showMessage('개인정보 수집 및 이용에 동의해 주세요.', 'bg-red-100 text-red-700');
+                return;
+            }
+
+            // 여기에서 서버로 데이터를 전송하는 코드를 추가합니다.
+            // 실제 운영 시에는 이 데이터를 안전하게 처리하는 서버 API를 사용해야 합니다.
+            // 이 예제에서는 단순히 성공 메시지만 표시합니다.
+
+            showMessage('접수가 완료되었습니다. 감사합니다!', 'bg-green-100 text-green-700');
+
+            // 폼 필드 초기화
+            this.reset();
+        });
+
+        // 사용자에게 메시지를 표시하는 함수
+        function showMessage(message, colorClass) {
+            const messageBox = document.getElementById('messageBox');
+            messageBox.textContent = message;
+            messageBox.className = `mt-4 p-4 rounded-md text-sm text-center ${colorClass}`;
+            messageBox.classList.remove('hidden');
+
+            // 일정 시간 후 메시지 숨기기
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
